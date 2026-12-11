@@ -1,129 +1,155 @@
 # FitLog — Workout Library
 
-> **"TRAIN WITH INTENT. LOG EVERY SET."**  
-> FitLog is a dark, high-performance gym companion web application built to help lifters browse workouts, lock exercises into today's training plan, track active metrics, and organize saved exercises.
+> **"TRAIN WITH INTENT. LOG EVERY SET."**
 
----
+FitLog is a responsive workout library and personal exercise planner built with Next.js and React. Browse exercises, inspect form instructions and specifications, save favorites, and organize a focused workout of up to five exercises.
 
-## 🚀 Live Demo & Repository
+## Live Demo
 
-- **Live Demo:** [Fit-Log](https://b14-fit-log.netlify.app/)
-- **Built with:** Next.js (App Router), React 19, TypeScript, and Tailwind CSS.
+- [Netlify](https://b14-fit-log.netlify.app/)
+- [Heroku](https://fit-log-3fc26f37e1ee.herokuapp.com/)
 
----
+## Features
 
-## 🛠️ Technologies Used
+### Workout Library
 
-| Technology                     | Purpose                                                                                               |
-| :----------------------------- | :---------------------------------------------------------------------------------------------------- |
-| **Next.js (v16 App Router)**   | Fast server/client component architecture, dynamic routes (`/exercise/[id]`), and static optimization |
-| **React 19**                   | Component state management, custom contexts, and hooks                                                |
-| **TypeScript**                 | Strict type safety for API models, workouts, and context actions                                      |
-| **Tailwind CSS (v4)**          | Custom dark theme (`#0f1115`), neon lime accents (`#CCFF00`), and responsive layouts                  |
-| **Lucide React**               | Sleek, modern icons for fitness stats, navigation, and badges                                         |
-| **Next Font (Oswald & Inter)** | Bold athletic uppercase display typography paired with clean legible sans-serif                       |
+- Browse 12 fallback workouts across major muscle groups
+- Search by workout name, equipment, or muscle group
+- Filter by All, Chest, Arms, Back, Legs, Shoulders, Core, and Full Body
+- View exercise cards with equipment, duration, calories, and rating
+- See loading, no-results, route-loading, and 404 states
 
----
+### Workout Details
 
-## 🌟 Key Features
+- View detailed exercise descriptions and form instructions
+- Review equipment, difficulty, sets, repetitions, duration, calories, and rating
+- Add an exercise to today's plan
+- Save an exercise for later
+- Prevent duplicate plan entries and duplicate saved entries
 
-### 1. 🏋️ The Library (Interactive Exercise Grid)
+### Personal Plan
 
-- Displays 12 essential lifts across all major muscle groups (Chest, Arms, Back, Legs, Shoulders, Core, Full Body).
-- Clean **3x4 responsive grid** on desktop screen sizes collapsing smoothly down to tablet and mobile.
-- **Card metadata:** High-definition demonstration imagery, category tag pills, workout title, equipment line, and quick stats row (duration, calories burned, star rating).
-- **Instant Search & Category Filter:** Search workouts on the fly by name, target muscle group, or equipment.
-- **Skeleton Loading State:** Smooth pulse animation while exercise data is fetched from the Cloudflare Worker API.
+- Switch between "Today's Plan" and "Saved"
+- Add a maximum of five exercises to today's plan
+- Mark today's exercises as completed
+- Remove exercises from today's plan or saved items
+- Sort the active list by duration, calories, or rating
+- View live exercise, minute, and calorie totals
 
-### 2. 📋 Two-Column Workout Details (`/exercise/[id]`)
+### Persistence
 
-- **Left Column:** Large, high-resolution demonstration visual with rounded corners and subtle shadow.
-- **Right Column:**
-    - Bold uppercase workout title with detailed training description.
-    - Category muscle tags.
-    - **Key Specs Panel:** Tabular breakdown of Equipment, Difficulty, Sets, Reps, Duration, Calories, and Rating.
-    - **Step-by-Step Instructions:** Ordered numbered list outlining proper form, setup, execution, and cues.
-    - **Action Controls:** Primary _"Add to today's plan"_ button and secondary _"Save for later"_ button with active toast feedback.
+FitLog stores the following data in browser `localStorage`:
 
-### 3. 📊 Live Training Metrics Dashboard (`/my-plan`)
+- Today's plan
+- Saved exercises
+- Completed exercise IDs
 
-- Three live stat cards updating in real-time as lifts are added or removed:
-    - **Exercises:** Total count of active lifts in today's plan (highlighted in electric lime).
-    - **Minutes:** Cumulative estimated workout duration.
-    - **Calories:** Cumulative calorie burn for today's session.
-- Both starting at 0 and updating instantaneously.
+No account or server-side database is required. Local data remains available after refreshing the browser.
 
-### 4. 🗂️ Dual Tab Management: "Today's Plan" & "Saved"
+## Tech Stack
 
-- Dedicated tab switcher to toggle between today's active session and bookmarks.
-- **5-Lift Cap Guard:** Enforces a maximum limit of 5 exercises for today's plan (_"Cap of five lifts for today. Finish them, then load more."_).
-- **Empty State:** Clean dashed container displaying _"NOTHING HERE YET"_, motivational copy, and a direct _"Go to workouts"_ CTA button.
+| Technology | Purpose |
+| --- | --- |
+| Next.js 16 App Router | Routing, layouts, server rendering, and static generation |
+| React 19 | Components and client-side state |
+| TypeScript | Strict typed workout and application data |
+| Tailwind CSS 4 | Responsive dark interface and custom theme |
+| Lucide React | Icons |
+| Next Image | Optimized local and remote images |
+| Inter and Oswald | Interface and display typography |
 
-### 5. 🎯 Challenge Tasks: Smart Sorting & Completion
+## Project Structure
 
-- **C1. Multi-Criteria Sort Dropdown:** Instant re-sorting of the current active list by **Duration**, **Calories**, or **Rating** with custom dropdown menu and chevron indicator.
-- **C3. "Mark as Done":** Toggle complete status with a checkmark badge, strike-through styling, and completion toast notification.
-- **C3. Removal (X):** Instantly remove any planned or saved workout with live metric recalculation and confirmation toast.
+```text
+src/
+├── app/
+│   ├── exercise/[id]/page.tsx  # Dynamic workout details
+│   ├── my-plan/page.tsx        # Today's Plan and Saved views
+│   ├── layout.tsx              # Global layout and providers
+│   ├── loading.tsx             # Route loading state
+│   ├── not-found.tsx           # Custom 404 page
+│   └── page.tsx                # Home page
+├── components/
+│   ├── homepage/               # Hero, library, and workout cards
+│   └── shared/                 # Navbar and footer
+├── context/
+│   ├── ToastContext.tsx        # Toast notifications
+│   └── WorkoutContext.tsx      # Plan, saved items, and persistence
+├── data/
+│   └── fallbackWorkouts.ts     # Local resilient workout dataset
+└── types/
+    └── workout.ts              # Workout models and shared UI types
+```
 
-### 6. 💾 LocalStorage Persistence & Offline Resilience
+## API
 
-- All planned workouts, saved items, and completed states are safely synchronized to browser `localStorage` (`fitlog_today_plan_v1`, `fitlog_saved_plan_v1`).
-- Survives page reloads without hydration mismatch or data loss.
-- Includes a resilient fallback dataset to guarantee zero UI interruption if the API server experiences downtime.
+FitLog requests workout data from a Cloudflare Worker:
 
-### 7. 🔝 Sticky Navbar & Status Badges
+```text
+GET https://api.abcz.workers.dev/api/fitlog
+GET https://api.abcz.workers.dev/api/fitlog/:id
+```
 
-- Brand dumbbell logo + **FITLOG** branding linking directly home.
-- Center navigation pills with active page indicator.
-- Right-side status counters linking directly to `/my-plan`:
-    - **Plan Badge:** Filled electric lime pill with bold black count.
-    - **Saved Badge:** Refined outlined pill with live count.
-- Mobile drawer navigation for small screens.
+When the API is unavailable or returns an invalid result, the application falls back to the local workout dataset in `src/data/fallbackWorkouts.ts`.
 
-### 8. 🛡️ Custom 404 & Loading States
-
-- Dedicated `not-found.tsx` for unknown routes with a clean _"Back to Workouts"_ navigation option.
-- Dedicated `loading.tsx` for route transitions with an animated spinner.
-
----
-
-## 📡 API Endpoints Used
-
-- **All Workouts:** `https://api.abcz.workers.dev/api/fitlog`
-- **Single Workout Detail:** `https://api.abcz.workers.dev/api/fitlog/:id`
-
----
-
-## 💻 Getting Started Locally
+## Getting Started
 
 ### Prerequisites
 
-- Node.js (v18 or higher recommended)
-- npm, pnpm, or yarn
+- Node.js 18 or newer
+- npm
 
 ### Installation
 
 ```bash
-# 1. Clone the repository
-git clone <your-repo-url>
+git clone <your-repository-url>
 cd fit-log
-
-# 2. Install dependencies
 npm install
+```
 
-# 3. Start development server
+### Development
+
+```bash
 npm run dev
 ```
 
-Visit [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
 
-### Production Build
+### Production
 
 ```bash
 npm run build
 npm start
 ```
 
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Next.js development server |
+| `npm run build` | Create an optimized production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+
+## Design and Accessibility
+
+- Mobile-first responsive layouts
+- Sticky navigation
+- Keyboard-focus-visible styles
+- Semantic route and navigation structure
+- Reduced-motion support can be added through Tailwind and CSS preferences
+- Loading, empty, and 404 states prevent dead-end navigation
+
+## Future Improvements
+
+- Add end-to-end and component tests
+- Add per-user cloud synchronization
+- Add workout history and weekly activity tracking
+- Add sets and reps tracking
+- Add API response validation
+- Add direct Saved-tab navigation
+- Expand the workout library and workout categories
+
 ---
 
-© 2026 FitLog — Workout Library. Train hard, log honest.
+© 2026 FitLog — Train hard, log honest.
